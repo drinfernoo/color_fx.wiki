@@ -15,12 +15,12 @@ Changes the specified light(s) to a random color.
 |---------------|:--------:|----------------|--------------------------------------------------|---------------------------|:----------:|
 | `entity_id`   |    Yes   | string or list | Entity ID(s) of the light(s) you wish to change. | `light.lamp`              |      -     |
 | `mode`        |    No    | string         | Changes the color space for the returned color.  | `rgb_color` or `hs_color` | `hs_color` |
-| `range_hue`   |    No    | int list       | Clamp hue value in the specified range.          | `180, 270`                |  `0, 360`  |
-| `range_sat`   |    No    | int list       | Clamp saturation value in the specified range.   | `20, 40`                  |  `80, 100` |
+| `range_hue`   |    No    | int list       | Clamp hue value in the specified range.          | `20, 120`                 |  `0, 360`  |
+| `range_sat`   |    No    | int list       | Clamp saturation value in the specified range.   | `90`                      |  `80, 100` |
 | `range_red`   |    No    | int list       | Clamp red value in the specified range.          | `192, 240`                |  `0, 255`  |
 | `range_green` |    No    | int list       | Clamp green value in the specified range.        | `32, 168`                 |  `0, 255`  |
 | `range_blue`  |    No    | int list       | Clamp blue value in the specified range.         | `27, 255`                 |  `0, 255`  |
-| `same_color`  |    No    | boolean        | Set all lights to the same color.                | `true` or `false`         |  `false`  |
+| `same_color`  |    No    | boolean        | Set all lights to the same color.                | `true` or `false`         |  `false`   |
 
 ### Usage with multiple lights
 ---
