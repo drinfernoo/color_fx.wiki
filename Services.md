@@ -25,6 +25,19 @@ Changes the specified light(s) to a random color.
 | `brightness` |    No    | int or int list        | An int or list of ints (0-255) to clamp random brightness between.               | `[32, 192]`                            |    `192`   |
 | `brightness_pct` |    No    | int or int list        | An int or list of ints (0-100) to clamp random brightness percentage between.                | `75`                            |    `75`   |
 
+
+**color_fx.turn_light_to_cycle_color**
+Cycles the specified light(s) along the hue spectrum.
+| Parameter     | Required | Type           | Description                                      | Example                   |   Default  |
+|---------------|:--------:|----------------|--------------------------------------------------|---------------------------|:----------:|
+| `entity_id`   |    Yes   | string or list | Entity ID(s) of the light(s) you wish to change. | `light.lamp`              |      -     |
+| `same_color`  |    No    | boolean        | Set all lights to the same color.                | `true` or `false`         |  `false`   |
+| `steps` |    No    | int        | Number of steps in the cycle.                | `12`                            |    `24`   |
+| `start` |    No    | int        | Override starting hue.                | `0`                            |    `180`   |
+| `saturation` |    No    | int or int list        | An int or list of ints (0-100) to clamp random saturation between.               | `[80, 100]`                            |    `[32, 90]`   |
+| `brightness` |    No    | int or int list        | An int or list of ints (0-255) to clamp random brightness between.               | `[32, 192]`                            |    `192`   |
+| `brightness_pct` |    No    | int or int list        | An int or list of ints (0-100) to clamp random brightness percentage between.                | `75`                            |    `75`   |
+
 ### Usage with multiple lights
 ---
 If a list is passed for `entity_id` (multiple lights) in either service, they will be set to *different* colors, unless your service call contains `same_color: true`, which will cause it to set all the desired lights to the same color.
@@ -42,7 +55,7 @@ For random colors, the default behavior is to set each light to a different rand
 ---
 In order to produce a random color *within some range*, leverage the `hs_color` (and its components, `hue` and `saturation`) or `rgb_color` (and its components, `red`, `green`, and `blue`) parameters in your service call.
 
-Each of these parameters take a dictionary containing integers (or lists of integers) within which to clamp the respective values. If the list has only one element, that value **will not** be randomized. Conversely, if the list is longer than two elements, any extra elements **will be ignored**. All values will be clamped to their natural minimum and maximum values (0-360 for hue, 0-100 for saturation, and 0-255 for RGB values), if the specified range is too large in either direction. This same logic applies to the `brightness` and `brightness_pct` parameters.
+Each of these parameters take a dictionary containing integers (or lists of integers) within which to clamp the respective values. If the list has only one element, that value **will not** be randomized. Conversely, if the list is longer than two elements, any extra elements **will be ignored**. All values will be clamped to their natural minimum and maximum values (0-360 for hue, 0-100 for saturation, and 0-255 for RGB values), if the specified range is too large in either direction. This same logic applies to the `brightness`, `brightness_pct` parameters, and `saturation` parameters.
 
 This example service call will clamp the red value between 192 and 240, the green value between 32 and 168, and the blue value between 27 and 255. It also randomizes brightness between 50 and 80.
 ```yaml
